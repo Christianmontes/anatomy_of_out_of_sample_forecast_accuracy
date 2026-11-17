@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract y_base (average base value of the two neural nets per out-of-sample period)
+r"""Extract y_base (average base value of the two neural nets per out-of-sample period)
 from the multi-GB ishapley_h*_upd.bin files into small CSVs that ship with the package.
 
 Run ONCE on the machine that holds the ishapley bins (Windows, Poetry env, 64 GB RAM):

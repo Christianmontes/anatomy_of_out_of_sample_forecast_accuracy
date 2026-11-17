@@ -1,0 +1,144 @@
+Variable,Description,Transformation
+y_t-1,lag1,1
+y_t-2,lag2,1
+y_t-3,lag3,1
+y_t-4,lag4,1
+y_t-5,lag5,1
+y_t-6,lag6,1
+y_t-7,lag7,1
+y_t-8,lag8,1
+y_t-9,lag9,1
+y_t-10,lag10,1
+y_t-11,lag11,1
+y_t-12,lag12,1
+fred_rpi,Real personal income,5
+fred_w875rx1,Real personal income excluding current transfer receipts,5
+fred_dpcera3m086sbea,Real consumption,5
+fred_cmrmtsplx,Real Manu. and Trade Industries Sales.,5
+fred_retailx,Advance Retail Sales: Retail Trade,5
+fred_indpro,Industrial Production: Total Index,5
+fred_ipfpnss,Industrial Production: Final Products and Nonindustrial Supplies,5
+fred_ipfinal,Industrial Production: Final Products,5
+fred_ipcongd,Industrial Production: Consumer Goods ,5
+fred_ipdcongd,Industrial Production: Durable Consumer Goods ,5
+fred_ipncongd,Industrial Production: Non-Durable Consumer Goods ,5
+fred_ipbuseq,Industrial Production: Equipment: Business Equipment ,5
+fred_ipmat,Industrial Production: Materials ,5
+fred_ipdmat,Industrial Production: Durable Goods Materials ,5
+fred_ipnmat,Industrial Production: Non-Durable Goods Materials ,5
+fred_ipmansics,Industrial Production: Manufacturing (SIC) ,5
+fred_ipb51222s,Industrial Production: Non-Durable Consumer Energy Products: Residential Utilities ,5
+fred_ipfuels,Industrial Production: Non-Durable Consumer Energy Products: Fuels ,5
+fred_cumfns,Capacity Utilization: Manufacturing (SIC) ,2
+fred_hwi,Non-farm vacancies,2
+fred_hwiuratio,HWI/(# unemployed),2
+fred_clf16ov,Civilian Labor Force Level ,5
+fred_ce16ov,Employment Level ,5
+fred_unrate,Unemployment Rate ,2
+fred_uempmean,Average Weeks Unemployed ,2
+fred_uemplt5,Number Unemployed for Less Than 5 Weeks ,5
+fred_uemp5to14,Number Unemployed for 5-14 Weeks ,5
+fred_uemp15ov,Number Unemployed for 15 Weeks & over ,5
+fred_uemp15t26,Number Unemployed for 15-26 Weeks ,5
+fred_uemp27ov,Number Unemployed for 27 Weeks & over ,5
+fred_claimsx,Initial Claims ,5
+fred_payems,"All Employees, Total Nonfarm ",5
+fred_usgood,"All Employees, Goods-Producing ",5
+fred_ces1021000001,"All Employees, Mining ",5
+fred_uscons,"All Employees, Construction ",5
+fred_manemp,"All Employees, Manufacturing ",5
+fred_dmanemp,"All Employees, Durable Goods ",5
+fred_ndmanemp,"All Employees, Nondurable Goods ",5
+fred_srvprd,"All Employees, Service-Providing ",5
+fred_ustpu,"All Employees, Trade, Transportation, and Utilities ",5
+fred_uswtrade,"All Employees, Wholesale Trade ",5
+fred_ustrade,"All Employees, Retail Trade ",5
+fred_usfire,"All Employees, Financial Activities ",5
+fred_usgovt,"All Employees, Government ",5
+fred_ces0600000007,"Average Weekly Hours of Production and Nonsupervisory Employees, Goods-Producing ",1
+fred_awotman,"Average Weekly Overtime Hours of Production and Nonsupervisory Employees, Manufacturing ",2
+fred_awhman,"Average Weekly Hours of Production and Nonsupervisory Employees, Manufacturing ",1
+fred_houst,New Privately-Owned Housing Units Started: Total Units ,4
+fred_houstne,New Privately-Owned Housing Units Started: Total Units in the Northeast Census Region ,4
+fred_houstmw,New Privately-Owned Housing Units Started: Total Units in the Midwest Census Region ,4
+fred_housts,New Privately-Owned Housing Units Started: Total Units in the South Census Region ,4
+fred_houstw,New Privately-Owned Housing Units Started: Total Units in the West Census Region ,4
+fred_permit,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units ,4
+fred_permitne,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units in the Northeast Census Region ,4
+fred_permitmw,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units in the Midwest Census Region ,4
+fred_permits,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units,4
+fred_permitw,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units in the West Census Region ,4
+fred_amdmnox,New Orders for Durable Goods,5
+fred_amdmuox,Unfilled Orders for Durable Goods,5
+fred_businvx,Total Business Inventories,5
+fred_isratiox,Total Business: Inventories to Sales Ratio.,2
+fred_m1sl,M1 money supply,6
+fred_m2sl,M2 money supply,6
+fred_m2real,Real M2 Money Stock ,5
+fred_bogmbase,Monetary Base; Total ,6
+fred_totresns,Reserves of Depository Institutions: Total ,6
+fred_nonborres,"Reserves of Depository Institutions, Nonborrowed ",7
+fred_busloans,"Commercial and Industrial Loans, All Commercial Banks ",6
+fred_realln,"Real Estate Loans, All Commercial Banks ",6
+fred_nonrevsl,Nonrevolving Consumer Credit Owned and Securitized ,6
+fred_conspi,Nonrevolving consumer credit to Personal Income ,2
+fred_s&p 500,S&P 500 Index,5
+fred_s&p: indust,S&P 500 Index Industrials,5
+fred_s&p div yield,S&P 500 Index Dividend Yield,2
+fred_s&p pe ratio,S&P 500 Index Price/Earnings,5
+fred_fedfunds,Federal Funds Effective Rate ,2
+fred_cp3mx,3-Month AA Financial Commercial Paper Rate,2
+fred_tb3ms,3-Month Treasury Bill: Secondary Market Rate,2
+fred_tb6ms,6-Month Treasury Bill: Secondary Market Rate,2
+fred_gs1,"Market Yield on U.S. Treasury Securities at 1-Year Constant Maturity, Quoted on an Investment Basis ",2
+fred_gs5,"Market Yield on U.S. Treasury Securities at 5-Year Constant Maturity, Quoted on an Investment Basis",2
+fred_gs10,"Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis",2
+fred_aaa,Moody's Seasoned Aaa Corporate Bond Yield ,2
+fred_baa,Moody's Seasoned Baa Corporate Bond Yield ,2
+fred_compapffx,3-Month Commercial Paper Minus Federal Funds Rate,1
+fred_tb3smffm,3-Month Treasury Bill Minus Federal Funds Rate ,1
+fred_tb6smffm,6-Month Treasury Bill Minus Federal Funds Rate ,1
+fred_t1yffm,1-Year Treasury Constant Maturity Minus Federal Funds Rate ,1
+fred_t5yffm,5-Year Treasury Constant Maturity Minus Federal Funds Rate ,1
+fred_t10yffm,10-Year Treasury Constant Maturity Minus Federal Funds Rate ,1
+fred_aaaffm,Moody's Seasoned Aaa Corporate Bond Minus Federal Funds Rate ,1
+fred_baaffm,Moody's Seasoned Baa Corporate Bond Minus Federal Funds Rate ,1
+fred_exszusx,Swiss Francs to U.S. Dollar Spot Exchange Rate ,5
+fred_exjpusx,Japanese Yen to U.S. Dollar Spot Exchange Rate ,5
+fred_exusukx,U.S. Dollars to U.K. Pound Sterling Spot Exchange Rate ,5
+fred_excausx,Canadian Dollars to U.S. Dollar Spot Exchange Rate ,5
+fred_wpsfd49207,Producer Price Index by Commodity: Final Demand: Finished Goods ,6
+fred_wpsfd49502,Producer Price Index by Commodity: Final Demand: Personal Consumption Goods (Finished Consumer Goods) ,6
+fred_wpsid61,Producer Price Index by Commodity: Intermediate Demand by Commodity Type: Processed Goods for Intermediate Demand ,6
+fred_wpsid62,Producer Price Index by Commodity: Intermediate Demand by Commodity Type: Unprocessed Goods for Intermediate Demand ,6
+fred_oilpricex,Spot Oil Price: West Texas Intermediate,6
+fred_ppicmm,Producer Price Index by Commodity: Metals and Metal Products: Primary Nonferrous Metals ,6
+fred_cpiappsl,Consumer Price Index for All Urban Consumers: Apparel in U.S. City Average,6
+fred_cpitrnsl,Consumer Price Index for All Urban Consumers: Transportation in U.S. City Average ,6
+fred_cpimedsl,Consumer Price Index for All Urban Consumers: Medical Care in U.S. City Average ,6
+fred_cusr0000sac,Consumer Price Index for All Urban Consumers: Commodities in U.S. City Average ,6
+fred_cusr0000sad,Consumer Price Index for All Urban Consumers: Durables in U.S. City Average ,6
+fred_cusr0000sas,Consumer Price Index for All Urban Consumers: Services in U.S. City Average ,6
+fred_cpiulfsl,Consumer Price Index for All Urban Consumers: All Items Less Food in U.S. City Average ,6
+fred_cusr0000sa0l2,Consumer Price Index for All Urban Consumers: All Items Less Shelter in U.S. City Average ,6
+fred_cusr0000sa0l5,Consumer Price Index for All Urban Consumers: All Items Less Medical Care in U.S. City Average,6
+fred_pcepi,Personal Consumption Expenditures: Chain-type Price Index ,6
+fred_ddurrg3m086sbea,Personal consumption expenditures: Durable goods (chain-type price index) ,6
+fred_dndgrg3m086sbea,Personal consumption expenditures: Nondurable goods (chain-type price index) ,6
+fred_dserrg3m086sbea,Personal consumption expenditures: Services (chain-type price index),6
+fred_ces0600000008,Average Hourly Earnings of Production and Nonsupervisory Employees,6
+fred_ces2000000008,Average Hourly Earnings of Production and Nonsupervisory Employees,6
+fred_ces3000000008,"Average Hourly Earnings of Production and Nonsupervisory Employees, Manufacturing ",6
+fred_dtcolnvhfnm,Consumer Motor Vehicle Loans Owned by Finance Companies,6
+fred_dtcthfnm,Total Consumer Loans and Leases Owned and Securitized by Finance Companies,6
+fred_invest,Securities in Bank Credit at All Commercial Banks,6
+man_invent,Manufacturing Inventories Index,1
+man_prod,Manufacturing Production Index,1
+man_neworders,Manufacturing New Orders Index,1
+man_empl,Manufacturing Employment Index,1
+man_prices,Manufacturing Prices Index,1
+man_deliv,Manufacturing Supplier Deliveries Index,1
+man_pmi,PMI Composite Index.,1
+soc_ics,Index of Consumer Sentiment,1
+soc_ice,Index of Consumer Expectations,1
+soc_icc,Index of Current Economic Conditions,1

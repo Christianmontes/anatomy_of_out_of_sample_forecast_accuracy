@@ -3,6 +3,7 @@
 
     python tools/check_package.py                 # all checks
     python tools/check_package.py --load-artifacts  # also unpickle every artifact (needs the pinned env)
+    python tools/check_package.py --write-manifest  # rewrite MANIFEST_sha256.txt from the git-tracked files, then check
 
 Checks (PASS/FAIL each, exit code 1 if any fails):
   required      every file the exhibit pipeline needs is present (data caches, Shapley bundles, MAS
@@ -110,6 +111,27 @@ def read_text(p):
         return fh.read().decode("utf-8")
 
 
+def sha256_lf(rel, p):
+    with open(p, "rb") as fh:
+        blob = fh.read()
+    if is_text(rel):
+        blob = re.sub(rb"\r+\n", b"\n", blob)   # manifest hashes LF bytes; tolerate CRLF checkouts
+    return hashlib.sha256(blob).hexdigest()
+
+
+def write_manifest():
+    """MANIFEST_sha256.txt = every git-tracked file except the manifest itself, byte-order sorted, "<sha256> *<path>"."""
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=PKG, capture_output=True, check=True).stdout
+    rels = sorted(r for r in out.decode("utf-8").split("\0") if r and r != "MANIFEST_sha256.txt")
+    missing = [r for r in rels if not os.path.exists(os.path.join(PKG, r))]
+    if missing:
+        sys.exit("tracked but missing on disk: %s" % missing[:10])
+    lines = ["%s *%s\n" % (sha256_lf(r, os.path.join(PKG, r)), r) for r in rels]
+    with open(os.path.join(PKG, "MANIFEST_sha256.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.writelines(lines)
+    print("MANIFEST_sha256.txt written: %d files (new files must be staged with git add first)" % len(lines))
+
+
 class Report:
     def __init__(self):
         self.fails = 0
@@ -125,7 +147,10 @@ class Report:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--load-artifacts", action="store_true")
+    ap.add_argument("--write-manifest", action="store_true", help="rewrite MANIFEST_sha256.txt from git ls-files first")
     args = ap.parse_args()
+    if args.write_manifest:
+        write_manifest()
     rep = Report()
     files = list(walk())
     rels = {r for r, _ in files}
@@ -221,13 +246,7 @@ def main():
                 absent.append(rel)
                 continue
             n += 1
-            h = hashlib.sha256()
-            with open(p, "rb") as fh:
-                blob = fh.read()
-            if is_text(rel):
-                blob = re.sub(rb"\r+\n", b"\n", blob)   # manifest hashes LF bytes; tolerate CRLF checkouts
-            h.update(blob)
-            if h.hexdigest() != digest:
+            if sha256_lf(rel, p) != digest:
                 bad.append(rel)
         rep.item(not bad and not absent, "manifest", "%d files match MANIFEST_sha256.txt" % n + ("; changed: %s" % bad[:10] if bad else "") + ("; listed but absent: %s" % absent[:10] if absent else ""))
         unlisted = sorted(r for r in rels if r not in {l.split(" *", 1)[1] for l in read_text(man).splitlines()} and r != "MANIFEST_sha256.txt" and not r.startswith("outputs/"))

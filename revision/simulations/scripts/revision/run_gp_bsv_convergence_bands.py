@@ -128,6 +128,7 @@ class Config:
 
 
 CFG = Config()
+REPLOT_ONLY = [False]  # set by --replot-only
 
 
 def parse_args(base_cfg: Config) -> Config:
@@ -135,6 +136,8 @@ def parse_args(base_cfg: Config) -> Config:
     parser.add_argument("--out-dir", type=str, default=base_cfg.out_dir)
     parser.add_argument("--main-only", action="store_true", help="Run only the main Friedman/rolling experiment.")
     parser.add_argument("--smoke", action="store_true", help="Use a smaller, faster configuration for verification.")
+    parser.add_argument("--replot-only", action="store_true",
+                        help="Redraw the figures from the summary_pbsv_*.csv files in --out-dir without rerunning the simulations.")
     args = parser.parse_args()
 
     cfg = replace(
@@ -142,6 +145,7 @@ def parse_args(base_cfg: Config) -> Config:
         out_dir=os.path.abspath(args.out_dir),
         run_all_experiments=not args.main_only,
     )
+    REPLOT_ONLY[0] = args.replot_only
 
     if args.smoke:
         cfg = replace(
@@ -609,7 +613,7 @@ def plot_overlay_with_bands(summary: pd.DataFrame, dgp_type: str, window_type: s
 
         ax.set_title(f"{ordinal[j]} Predictor", fontweight="bold")
         ax.set_xlabel("M")
-        ax.set_ylabel("PBSV (RMSE)")
+        ax.set_ylabel("GPBSV (RMSE)")
         ax.set_xscale("log")
         ax.axhline(0.0, color="gray", linewidth=0.8, alpha=0.5)
         ax.grid(True, which="both", alpha=0.3)
@@ -666,7 +670,7 @@ def plot_per_model_with_bands(summary: pd.DataFrame, dgp_type: str, window_type:
 
             ax.set_title(f"{ordinal[j]} Predictor", fontweight="bold")
             ax.set_xlabel("M")
-            ax.set_ylabel("PBSV (RMSE)")
+            ax.set_ylabel("GPBSV (RMSE)")
             ax.set_xscale("log")
             ax.axhline(0.0, color="gray", linewidth=0.8, alpha=0.5)
             ax.grid(True, which="both", alpha=0.3)
@@ -713,6 +717,11 @@ def main():
                     experiments.append((dgp_type, window_type))
 
     for dgp_type, window_type in tqdm(experiments, desc="Experiments", unit="exp"):
+        if REPLOT_ONLY[0]:
+            summary = pd.read_csv(os.path.join(cfg.out_dir, f"summary_pbsv_{dgp_type}_{window_type}.csv"))
+            plot_overlay_with_bands(summary, dgp_type, window_type, cfg=cfg)
+            plot_per_model_with_bands(summary, dgp_type, window_type, cfg=cfg)
+            continue
         run_one_experiment(dgp_type, window_type, cfg=cfg)
 
     print("\nAll done.")

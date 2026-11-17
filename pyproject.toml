@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "anatomy-replication"
-version = "1.0.0"
+version = "1.0.2"
 description = "Replication package: The Anatomy of Out-of-Sample Forecasting Accuracy: A Shapley-Based Approach (Journal of Applied Econometrics)"
 authors = ["Erik Christian Montes Schütte <christianms@econ.au.dk>", "Daniel Borup", "Philippe Goulet Coulombe", "David E. Rapach", "Sander Schwenk-Nebbe"]
 package-mode = false
